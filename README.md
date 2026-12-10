@@ -1,46 +1,65 @@
-# FFXIV Task Tracker (Dalamud plugin)
+# FFXIV Task Tracker
 
-A manual, per-character checklist for repeating FFXIV tasks. **No automatic detection**: you tick things off yourself.
+A Dalamud plugin for tracking your own repeating FFXIV tasks across all your characters: dailies, weeklies, event windows, housing lottery style cycles. **Nothing is detected automatically.** You tick tasks off yourself, so it can't miss or misread anything.
 
-## Using it in game
-- `/tasks` (or `/tt`) opens the **Outstanding tasks** window: each open task, how many characters still need it, and a checkbox per character.
-- `/tasks manage` (or the **Manage tasks** button) opens the editor.
+## Install
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste this URL and click **+**:
+
+   ```
+   https://raw.githubusercontent.com/ShadowFox85/FFXIV-Task-Tracker/main/pluginmaster.json
+   ```
+
+3. Tick **Enabled** next to it, then **Save and Close**.
+4. Type `/xlplugins`, open **All Plugins**, search for **FFXIV Task Tracker** and click **Install**.
+
+## Using it
+
+- `/tasks` (or `/tt`) opens the **Outstanding tasks** window. It lists each open task, how many characters still need it, and a checkbox per character. Finished tasks disappear (tick **Show completed** to bring them back and undo).
+- `/tasks manage`, or the **Manage tasks** button, opens the editor.
 - Characters register themselves the first time you log in on them.
+- Your tasks and ticks are stored locally on your own machine. Nothing is shared or uploaded.
 
-### Task types (all times are UTC, the game's clock)
+### Task types
+
+All times are **UTC**, the clock the game resets on. Each time shows your local equivalent underneath as a hint.
+
 | Type | Settings |
 |---|---|
-| Daily | Reset time (hour/minute), with quick-pick buttons for the ones you already use (defaults 08:00, 15:00, 20:00) |
-| Weekly | Reset day and time, plus either "available until the next reset" or a closing day and time (Fashion Report: Fri 08:00 to Tue 08:00) |
-| One-off | Start, optional end (untick "Has an end" for unlimited) |
-| Custom cycle | First opening, cycle length, open length (housing lottery: 9 day cycle, open 5 days) |
+| Daily | Reset time (hour and minute). Quick-pick buttons for 08:00, 15:00 and 20:00, plus any you already use. |
+| Weekly | Reset day and time. Either "Available until the next reset", or a closing day and time (e.g. Fashion Report: Fri 08:00 to Tue 08:00). |
+| One-off | Start, and an optional end. Untick "Has an end" for no limit. |
+| Custom cycle | First opening, cycle length, open length (e.g. housing lottery: 9 day cycle, open 5 days). |
 
-Any task can be set to unlock "Only after" another task (A then B then C, one parent each). The child is locked per character until the parent is ticked in its current window.
-A UTC time shows its local-time equivalent underneath as a hint.
+Any task can be set to unlock **Only after** another task. The task stays locked for each character until its parent is ticked in the current window.
 
-## Building
-1. Install the **.NET 10 SDK**. (The SDK this uses, Dalamud.NET.Sdk 15.0.0, targets net10.0-windows. Older notes saying .NET 8 are out of date.)
-2. Run the game through XIVLauncher at least once so Dalamud's dev files exist in `%appdata%\XIVLauncher\addon\Hooks\dev\` (or set `DALAMUD_HOME`).
-3. **Build the unmodified SamplePlugin from goatcorp first** as a toolchain check. If that fails, this will too, for the same reason.
-4. `dotnet build FFXIVTaskTracker.slnx -c Release`
-5. In game: `/xlsettings` > Experimental > Dev Plugin Locations, add the path to `FFXIVTaskTracker\bin\x64\Release\...\FFXIVTaskTracker.dll`, save. Then `/xlplugins` > Dev Tools > Installed Dev Plugins and enable it.
+## Building from source
 
-`FFXIVTaskTracker.Core` (all the schedule logic, no game code) targets net8.0 so the plugin can reference it. The .NET 10 SDK fetches that targeting pack automatically.
+1. Install the **.NET 10 SDK**.
+2. Run FFXIV through XIVLauncher at least once, so Dalamud's dev files exist in `%appdata%\XIVLauncher\addon\Hooks\dev\` (or set `DALAMUD_HOME`).
+3. `dotnet build FFXIVTaskTracker.slnx -c Release`
 
-## Tests
-`dotnet run --project FFXIVTaskTracker.Tests` runs 155 checks of the schedule/dependency/outstanding logic. It needs no NuGet packages.
+The build produces `FFXIVTaskTracker\bin\x64\Release\FFXIVTaskTracker\latest.zip`.
 
-## Honest status
-- The Core logic compiled and its tests passed.
-- **The plugin project itself has never been compiled or run in game.** I had no access to the Dalamud SDK or NuGet where I built it. I checked every Dalamud/ImGui call against Dalamud's source, but expect that you may need to fix a small thing on the first build. The most likely spot is the `PlayerState` lines in `Plugin.cs` (`IsLoaded`, `ContentId`, `CharacterName`, `HomeWorld`).
+To try a build locally without publishing, remove the repo version first (the two clash), then in `/xlsettings` > **Experimental** > **Dev Plugin Locations** add the path to `FFXIVTaskTracker\bin\x64\Release\FFXIVTaskTracker.dll`.
 
-## Sharing with friends
-Easiest is a custom repository: host a `pluginmaster.json` plus the built zip somewhere (e.g. GitHub releases) and friends add its URL under `/xlsettings` > Experimental > Custom Plugin Repositories.
-Edit the Author and RepoUrl in `FFXIVTaskTracker/FFXIVTaskTracker.csproj` first.
-Every Dalamud API bump stops old plugins loading until you rebuild against the new one.
+`FFXIVTaskTracker.Core` holds all the schedule logic with no game code. Run its tests with:
 
-## If you submit to the official repo
-Dalamud's template README says: "If you used AI tooling at any point, review the AI Usage Policy and disclose your level of AI use. Entirely AI-generated submissions will be rejected, and undisclosed AI use may result in a ban." This plugin was written with AI. I could not read the policy page, so read it at dalamud.dev/plugin-publishing/ai-policy before submitting.
+```
+dotnet run --project FFXIVTaskTracker.Tests
+```
 
-## Saved data
-Stored by Dalamud as the plugin's config JSON. Don't rename the namespace or assembly, or saved tasks may not load.
+## Releasing an update
+
+1. Bump `<Version>` in `FFXIVTaskTracker/FFXIVTaskTracker.csproj` (e.g. `0.1.1.0`).
+2. Build in Release (see above).
+3. Create a GitHub release with a matching tag (e.g. `v0.1.1.0`) and attach the new `latest.zip`.
+4. In `pluginmaster.json`, update `AssemblyVersion`, `TestingAssemblyVersion`, `LastUpdate` (Unix seconds) and the three `DownloadLink...` URLs to the new tag. Commit and push.
+
+If Dalamud's API level changes after a game patch, the plugin stops loading until it is rebuilt against the new one. Update `DalamudApiLevel` and `TestingDalamudApiLevel` in `pluginmaster.json` to match the new build.
+
+## Notes
+
+- Keep the namespace and assembly name stable. Saved data is tied to them, and renaming can stop saved tasks loading.
+- This plugin was written with AI assistance. If you ever submit it to Dalamud's official plugin repository, read their AI usage policy first (dalamud.dev/plugin-publishing/ai-policy) and disclose that.
