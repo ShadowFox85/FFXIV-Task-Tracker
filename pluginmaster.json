@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "ShadowFox85",
+    "Name": "FFXIV Task Tracker",
+    "InternalName": "FFXIVTaskTracker",
+    "AssemblyVersion": "0.1.0.0",
+    "TestingAssemblyVersion": "0.1.0.0",
+    "Description": "Track your own repeating tasks (dailies, weeklies, event windows, housing lottery style cycles) across all your characters.\nEach task has its own UTC reset time and window. Nothing is auto-detected: you tick things off yourself.\nUse /tasks to open the outstanding-tasks window and /tasks manage to edit tasks.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/ShadowFox85/FFXIV-Task-Tracker",
+    "Tags": ["tracker", "daily", "weekly", "todo", "reset"],
+    "DalamudApiLevel": 15,
+    "TestingDalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Manual daily, weekly and custom task checklist, per character.",
+    "AcceptsFeedback": true,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadCount": 0,
+    "LastUpdate": 1796910900,
+    "DownloadLinkInstall": "https://github.com/ShadowFox85/FFXIV-Task-Tracker/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/ShadowFox85/FFXIV-Task-Tracker/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/ShadowFox85/FFXIV-Task-Tracker/releases/download/v0.1.0.0/latest.zip"
+  }
+]
