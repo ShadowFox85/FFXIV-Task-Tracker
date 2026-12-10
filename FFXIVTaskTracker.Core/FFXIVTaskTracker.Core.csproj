@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure logic: no Dalamud, no ImGui, no game access. That is what lets it be unit-tested
+       on any machine. The plugin project references this. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>FFXIVTaskTracker.Core</AssemblyName>
+    <RootNamespace>FFXIVTaskTracker.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FFXIVTaskTracker/FFXIVTaskTracker.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="FFXIVTaskTracker.Core/FFXIVTaskTracker.Core.csproj" />
+  <Project Path="FFXIVTaskTracker.Tests/FFXIVTaskTracker.Tests.csproj" />
+</Solution>
